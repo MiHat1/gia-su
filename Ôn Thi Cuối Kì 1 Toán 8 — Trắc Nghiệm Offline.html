@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Thi Cuối Kì 1 Toán 8 — Trắc Nghiệm Offline</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-soft: #64748b;
+    --border: #e2e8f0;
+    --primary: #3b5bdb;
+    --primary-hover: #364fc7;
+    --primary-soft: #edf2ff;
+    --primary-border: #bac8ff;
+    --success: #0ca678;
+    --success-bg: #e6fcf5;
+    --success-border: #96f2d7;
+    --danger: #e03131;
+    --danger-bg: #fff5f5;
+    --danger-border: #ffc9c9;
+    --warning: #f08c00;
+    --warning-bg: #fff9db;
+    --warning-border: #ffec99;
+    --algebra: #5f3dc4;
+    --algebra-bg: #f3f0ff;
+    --geometry: #0b7285;
+    --geometry-bg: #e3fafc;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.12);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #1b2640;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --text-soft: #94a3b8;
+    --border: #263554;
+    --primary: #5c7cfa;
+    --primary-hover: #748ffc;
+    --primary-soft: rgba(92, 124, 250, 0.16);
+    --primary-border: rgba(92, 124, 250, 0.45);
+    --success: #20c997;
+    --success-bg: rgba(32, 201, 151, 0.14);
+    --success-border: rgba(32, 201, 151, 0.45);
+    --danger: #ff6b6b;
+    --danger-bg: rgba(255, 107, 107, 0.14);
+    --danger-border: rgba(255, 107, 107, 0.45);
+    --warning: #fcc419;
+    --warning-bg: rgba(252, 196, 25, 0.14);
+    --warning-border: rgba(252, 196, 25, 0.4);
+    --algebra: #b197fc;
+    --algebra-bg: rgba(177, 151, 252, 0.15);
+    --geometry: #3bc9db;
+    --geometry-bg: rgba(59, 201, 219, 0.15);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Math Typography */
+  .math {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 1.06em;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .math i { font-style: italic; }
+  .math sup { font-size: 0.72em; line-height: 0; vertical-align: super; }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 0.16em;
+    line-height: 1.08;
+    font-size: 0.92em;
+  }
+  .frac > span:first-child {
+    padding: 0 0.22em 0.08em;
+    border-bottom: 1.3px solid currentColor;
+  }
+  .frac > span:last-child {
+    padding: 0.08em 0.22em 0;
+  }
+  .sqrt {
+    display: inline-flex;
+    align-items: baseline;
+  }
+  .sqrt-rad {
+    font-size: 1.08em;
+    margin-right: -1px;
+  }
+  .sqrt-body {
+    border-top: 1.3px solid currentColor;
+    padding: 0 0.15em;
+    line-height: 1.1;
+  }
+  .angle {
+    display: inline-block;
+    position: relative;
+    padding-top: 0.1em;
+  }
+  .box-blank {
+    display: inline-block;
+    width: 1.35em;
+    height: 1.1em;
+    border: 1.6px solid currentColor;
+    border-radius: 3px;
+    vertical-align: -0.18em;
+    margin: 0 0.12em;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .topbar-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3b5bdb, #7048e8);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    font-family: inherit;
+    text-decoration: none;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: var(--primary-border);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .btn-success:hover:not(:disabled) {
+    filter: brightness(0.95);
+  }
+  .btn-soft {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: transparent;
+  }
+  .btn-soft:hover:not(:disabled) {
+    border-color: var(--primary-border);
+  }
+  .btn-sm {
+    padding: 6px 11px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 24px 18px 56px;
+  }
+  .hidden { display: none !important; }
+
+  /* Home View */
+  .hero {
+    background: linear-gradient(135deg, #3b5bdb 0%, #5f3dc4 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 28px 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.25;
+  }
+  .hero p {
+    margin: 0;
+    opacity: 0.92;
+    max-width: 640px;
+    font-size: 15px;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .hero-badge {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  /* Mode selector bar on Home */
+  .mode-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+  }
+  .mode-bar-label {
+    font-weight: 700;
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .segmented {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .segmented button {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .segmented button.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Section title */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 22px 0 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .section-head span {
+    font-size: 13.5px;
+    color: var(--text-soft);
+  }
+
+  /* Deck Grid */
+  .exam-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+  }
+  .exam-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .exam-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary-border);
+  }
+  .exam-card.featured {
+    border: 1.5px solid var(--primary-border);
+    background: linear-gradient(180deg, var(--primary-soft) 0%, var(--surface) 45%);
+  }
+  .exam-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .pill-primary { background: var(--primary-soft); color: var(--primary); }
+  .pill-algebra { background: var(--algebra-bg); color: var(--algebra); }
+  .pill-geometry { background: var(--geometry-bg); color: var(--geometry); }
+  .pill-success { background: var(--success-bg); color: var(--success); }
+  .pill-warning { background: var(--warning-bg); color: var(--warning); }
+
+  .exam-card h3 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .exam-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    flex-grow: 1;
+  }
+  .exam-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--text-soft);
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .best-score {
+    font-weight: 700;
+    color: var(--success);
+  }
+
+  /* Quiz Layout */
+  .quiz-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 275px;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .quiz-layout {
+      grid-template-columns: 1fr;
+    }
+    .sidebar {
+      order: -1;
+      position: static !important;
+    }
+  }
+
+  /* Quiz Header Card */
+  .quiz-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .quiz-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .quiz-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+  }
+  .quiz-sub {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-top: 2px;
+  }
+  .progress-wrap {
+    margin-top: 14px;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), #7048e8);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Result Summary */
+  .result-banner {
+    background: var(--surface);
+    border: 1.5px solid var(--primary-border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .result-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .score-ring {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .score-circle {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    border: 4px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .score-circle.good { border-color: var(--success); background: var(--success-bg); }
+  .score-circle.warn { border-color: var(--warning); background: var(--warning-bg); }
+  .score-circle.bad { border-color: var(--danger); background: var(--danger-bg); }
+  .score-num {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .score-den {
+    font-size: 11px;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .stat-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+  .stat-val {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .filter-chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .filter-chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Question Card */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: 78px;
+    transition: border-color 0.2s ease;
+  }
+  .q-card.state-correct { border-color: var(--success-border); }
+  .q-card.state-wrong { border-color: var(--danger-border); }
+
+  .q-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--primary);
+  }
+  .q-text {
+    font-size: 15.5px;
+    font-weight: 500;
+    margin: 0 0 14px;
+    color: var(--text);
+  }
+  .q-figure {
+    margin: 12px 0 16px;
+    padding: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .q-figure svg {
+    max-width: 100%;
+    height: auto;
+  }
+  .q-figure-cap {
+    font-size: 12.5px;
+    color: var(--text-soft);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  /* Options */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 620px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    min-height: 48px;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13.5px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+  }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .opt-btn.selected .opt-letter {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+  }
+  .opt-btn.correct .opt-letter {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+  .opt-btn.wrong .opt-letter {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  /* Per-question footer & explanation */
+  .q-actions {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .explain-box {
+    margin-top: 12px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    color: var(--text);
+  }
+  .explain-box.is-correct {
+    border-left-color: var(--success);
+    background: var(--success-bg);
+  }
+  .explain-box.is-wrong {
+    border-left-color: var(--danger);
+    background: var(--danger-bg);
+  }
+  .explain-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Sidebar Palette */
+  .sidebar {
+    position: sticky;
+    top: 76px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .sidebar-title {
+    font-weight: 700;
+    font-size: 14.5px;
+  }
+  .timer-chip {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    max-height: 310px;
+    overflow-y: auto;
+    padding: 2px;
+  }
+  .pal-btn {
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.12s ease;
+  }
+  .pal-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .pal-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .pal-btn.correct { background: var(--success); border-color: var(--success); color: #fff; }
+  .pal-btn.wrong { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .pal-btn.current { box-shadow: 0 0 0 2px var(--primary); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .sidebar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Pager for Single-question view */
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: grid;
+    place-items: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+  }
+  .modal h3 { margin: 0 0 8px; font-size: 18px; }
+  .modal p { margin: 0 0 18px; font-size: 14.5px; color: var(--text-muted); }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--text);
+    color: var(--surface);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    z-index: 120;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* SVG theme adaptation */
+  .geo-svg text { fill: var(--text); font-family: "Times New Roman", Georgia, serif; }
+  .geo-svg .geo-line { stroke: var(--text); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .geo-svg .geo-accent { stroke: var(--primary); stroke-width: 2; fill: none; }
+  .geo-svg .geo-fill { fill: var(--primary-soft); stroke: var(--text); stroke-width: 1.8; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" id="brandHomeBtn" role="button" tabindex="0" title="Về trang chọn đề">
+      <div class="brand-icon">T8</div>
+      <div>
+        <div class="brand-title">Ôn Thi Cuối Kì 1 — Toán 8</div>
+        <div class="brand-sub">Chạy hoàn toàn Offline • 88 câu trắc nghiệm</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-sm hidden" id="backHomeBtn" type="button">← Chọn đề khác</button>
+      <button class="btn btn-sm hidden" id="viewModeToggleBtn" type="button">Xem từng câu</button>
+      <button class="btn btn-icon" id="themeToggleBtn" type="button" title="Đổi giao diện Sáng/Tối" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HOME VIEW -->
+  <section id="homeView">
+    <div class="hero">
+      <div>
+        <h1>Luyện Trắc Nghiệm Toán 8 — Cuối Học Kì I</h1>
+        <p>Tổng hợp đầy đủ 40 câu từ đề gốc Trường THCS Phan Đình Phùng kèm 4 bộ đề chuẩn 12 câu (6 Đại số + 6 Hình học) có chấm điểm tự động, đáp án đúng và giải thích ngắn gọn.</p>
+        <div class="hero-badges">
+          <span class="hero-badge">✓ Chạy 100% Offline</span>
+          <span class="hero-badge">✓ Đơn thức • Đa thức • Hằng đẳng thức</span>
+          <span class="hero-badge">✓ Tứ giác • Thalès • Trung bình • Phân giác</span>
+        </div>
+      </div>
+      <div>
+        <button class="btn" id="randomExamBtn" type="button" style="background:#fff;color:#3b5bdb;border:none;padding:11px 18px;font-size:15px;">
+          🎲 Trộn đề ngẫu nhiên (12 câu)
+        </button>
+      </div>
+    </div>
+
+    <div class="mode-bar">
+      <div class="mode-bar-label">⚙️ Chọn chế độ làm bài:</div>
+      <div class="segmented" id="modeSelector">
+        <button type="button" data-mode="practice" class="active">Luyện tập (Kiểm tra từng câu)</button>
+        <button type="button" data-mode="exam">Thi thử (Nộp bài mới chấm)</button>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>📄 Đề gốc trích xuất từ tài liệu</h2>
+      <span>Đầy đủ 40 câu trắc nghiệm chuẩn đề ôn tập</span>
+    </div>
+    <div class="exam-grid" id="originalExamGrid"></div>
+
+    <div class="section-head">
+      <h2>🎯 Bộ đề luyện thi 12 câu (Tương tự bản gốc)</h2>
+      <span>Mỗi đề gồm 6 câu Đại số + 6 câu Hình học, phủ kín kiến thức HK1</span>
+    </div>
+    <div class="exam-grid" id="practiceExamGrid"></div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="quizView" class="hidden">
+    <div class="quiz-header">
+      <div class="quiz-header-row">
+        <div>
+          <h2 class="quiz-title" id="quizTitle">Đề thi</h2>
+          <div class="quiz-sub" id="quizSubtitle"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="pill pill-primary" id="quizModePill">Luyện tập</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span id="progressText">Đã làm: 0 / 12 câu</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <div id="resultBanner" class="result-banner hidden"></div>
+
+    <div class="quiz-layout">
+      <div>
+        <div id="questionsContainer"></div>
+        <div id="singlePager" class="pager hidden">
+          <button class="btn" id="prevQBtn" type="button">← Câu trước</button>
+          <span id="pagerInfo" style="font-weight:700;font-size:14px;color:var(--text-muted);"></span>
+          <button class="btn btn-primary" id="nextQBtn" type="button">Câu tiếp →</button>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <span class="sidebar-title">Danh sách câu hỏi</span>
+          <span class="timer-chip" id="timerDisplay">00:00</span>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="legend">
+          <span class="legend-item"><i class="dot" style="background:var(--primary)"></i> Đã chọn</span>
+          <span class="legend-item"><i class="dot" style="background:var(--success)"></i> Đúng</span>
+          <span class="legend-item"><i class="dot" style="background:var(--danger)"></i> Sai</span>
+        </div>
+        <div class="sidebar-actions">
+          <button class="btn btn-primary" id="submitExamBtn" type="button">Nộp bài &amp; Chấm điểm</button>
+          <button class="btn" id="retryExamBtn" type="button">↺ Làm lại đề này</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- CONFIRM MODAL -->
+<div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="modalTitle">Xác nhận</h3>
+    <p id="modalMsg"></p>
+    <div class="modal-actions">
+      <button class="btn" id="modalCancelBtn" type="button">Hủy</button>
+      <button class="btn btn-primary" id="modalConfirmBtn" type="button">Đồng ý</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ==================== MATH & SVG HELPERS ====================
+const M = (s) => `<span class="math">${s}</span>`;
+const F = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const SQ = (a) => `<span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body">${a}</span></span>`;
+const ANG = (s) => `<span class="math">∠${s}</span>`;
+
+const FIGURES = {
+  orig_hinh1: {
+    caption: "Hình 1",
+    svg: `<svg class="geo-svg" viewBox="0 0 260 150" width="240" height="138" aria-label="Hình 1: Hình thoi ABCD">
+      <polygon class="geo-fill" points="28,75 130,22 232,75 130,128"/>
+      <line class="geo-line" x1="28" y1="75" x2="232" y2="75"/>
+      <line class="geo-line" x1="130" y1="22" x2="130" y2="128"/>
+      <polyline class="geo-line" points="118,75 118,63 130,63"/>
+      <line class="geo-line" x1="78" y1="70" x2="78" y2="80"/>
+      <line class="geo-line" x1="182" y1="70" x2="182" y2="80"/>
+      <line class="geo-line" x1="125" y1="45" x2="135" y2="45"/>
+      <line class="geo-line" x1="125" y1="50" x2="135" y2="50"/>
+      <line class="geo-line" x1="125" y1="100" x2="135" y2="100"/>
+      <line class="geo-line" x1="125" y1="105" x2="135" y2="105"/>
+      <text x="12" y="80" font-size="15" font-style="italic">A</text>
+      <text x="125" y="16" font-size="15" font-style="italic">B</text>
+      <text x="237" y="80" font-size="15" font-style="italic">C</text>
+      <text x="125" y="144" font-size="15" font-style="italic">D</text>
+      <text x="135" y="90" font-size="14" font-style="italic">O</text>
+    </svg>`
+  },
+  orig_hinh2: {
+    caption: "Hình 2 (DE ∥ BC)",
+    svg: `<svg class="geo-svg" viewBox="0 0 280 155" width="265" height="146" aria-label="Hình 2: Tam giác ABC có DE song song BC">
+      <polygon class="geo-fill" points="95,22 36,132 248,132"/>
+      <line class="geo-accent" x1="71.4" y1="66" x2="156.2" y2="66"/>
+      <polyline class="geo-accent" points="108,62 115,66 108,70"/>
+      <polyline class="geo-line" points="136,128 143,132 136,136"/>
+      <text x="90" y="16" font-size="15" font-style="italic">A</text>
+      <text x="21" y="142" font-size="15" font-style="italic">B</text>
+      <text x="252" y="142" font-size="15" font-style="italic">C</text>
+      <text x="55" y="68" font-size="15" font-style="italic">D</text>
+      <text x="162" y="62" font-size="15" font-style="italic">E</text>
+      <text x="68" y="45" font-size="13.5" font-weight="bold">2</text>
+      <text x="38" y="102" font-size="13.5" font-weight="bold">3</text>
+      <text x="132" y="44" font-size="13.5" font-weight="bold">4</text>
+    </svg>`
+  },
+  thales_d1: {
+    caption: "Hình minh họa (MN ∥ BC)",
+    svg: `<svg class="geo-svg" viewBox="0 0 270 150" width="255" height="142">
+      <polygon class="geo-fill" points="110,20 35,130 235,130"/>
+      <line class="geo-accent" x1="85" y1="56.7" x2="151.7" y2="56.7"/>
+      <polyline class="geo-accent" points="114,53 121,56.7 114,60.4"/>
+      <polyline class="geo-line" points="132,126 139,130 132,134"/>
+      <text x="106" y="14" font-size="15" font-style="italic">A</text>
+      <text x="20" y="140" font-size="15" font-style="italic">B</text>
+      <text x="239" y="140" font-size="15" font-style="italic">C</text>
+      <text x="66" y="59" font-size="15" font-style="italic">M</text>
+      <text x="157" y="56" font-size="15" font-style="italic">N</text>
+      <text x="84" y="38" font-size="13" font-weight="bold">3</text>
+      <text x="48" y="98" font-size="13" font-weight="bold">6</text>
+      <text x="138" y="38" font-size="13" font-weight="bold">4</text>
+    </svg>`
+  },
+  bisector_d2: {
+    caption: "Hình minh họa (AD là phân giác ∠BAC)",
+    svg: `<svg class="geo-svg" viewBox="0 0 270 150" width="255" height="142">
+      <polygon class="geo-fill" points="105,20 34,130 238,130"/>
+      <line class="geo-accent" x1="105" y1="20" x2="116" y2="130"/>
+      <path class="geo-accent" d="M 94,38 A 20,20 0 0 0 107,40"/>
+      <path class="geo-accent" d="M 107,40 A 20,20 0 0 0 120,33"/>
+      <text x="101" y="14" font-size="15" font-style="italic">A</text>
+      <text x="19" y="140" font-size="15" font-style="italic">B</text>
+      <text x="242" y="140" font-size="15" font-style="italic">C</text>
+      <text x="111" y="146" font-size="15" font-style="italic">D</text>
+      <text x="51" y="74" font-size="13" font-weight="bold">5</text>
+      <text x="176" y="72" font-size="13" font-weight="bold">7,5</text>
+      <text x="70" y="124" font-size="13" font-weight="bold">4</text>
+    </svg>`
+  },
+  thales_d3: {
+    caption: "Hình minh họa (D ∈ AB, E ∈ AC)",
+    svg: `<svg class="geo-svg" viewBox="0 0 270 150" width="255" height="142">
+      <polygon class="geo-fill" points="100,20 34,130 236,130"/>
+      <line class="geo-accent" x1="73.6" y1="64" x2="154.4" y2="64"/>
+      <text x="96" y="14" font-size="15" font-style="italic">A</text>
+      <text x="19" y="140" font-size="15" font-style="italic">B</text>
+      <text x="240" y="140" font-size="15" font-style="italic">C</text>
+      <text x="57" y="67" font-size="15" font-style="italic">D</text>
+      <text x="160" y="63" font-size="15" font-style="italic">E</text>
+      <text x="73" y="42" font-size="13" font-weight="bold">4</text>
+      <text x="41" y="102" font-size="13" font-weight="bold">6</text>
+      <text x="178" y="96" font-size="13" font-weight="bold">AC = 15</text>
+    </svg>`
+  },
+  thales_d4: {
+    caption: "Hình minh họa (DE ∥ BC)",
+    svg: `<svg class="geo-svg" viewBox="0 0 270 150" width="255" height="142">
+      <polygon class="geo-fill" points="120,20 36,130 236,130"/>
+      <line class="geo-accent" x1="92" y1="56.7" x2="158.7" y2="56.7"/>
+      <polyline class="geo-accent" points="122,53 129,56.7 122,60.4"/>
+      <polyline class="geo-line" points="132,126 139,130 132,134"/>
+      <text x="116" y="14" font-size="15" font-style="italic">A</text>
+      <text x="20" y="140" font-size="15" font-style="italic">B</text>
+      <text x="240" y="140" font-size="15" font-style="italic">C</text>
+      <text x="75" y="59" font-size="15" font-style="italic">D</text>
+      <text x="164" y="56" font-size="15" font-style="italic">E</text>
+      <text x="90" y="38" font-size="13" font-weight="bold">5</text>
+      <text x="122" y="146" font-size="13" font-weight="bold">BC = 18</text>
+    </svg>`
+  }
+};
+
+// ==================== QUESTION BANK ====================
+// domain: 'algebra' | 'geometry'
+const EXAMS = [
+  {
+    id: "original",
+    title: "Đề Gốc — Ôn tập cuối học kì I",
+    badge: "Bản gốc 40 câu",
+    featured: true,
+    description: "Trích xuất nguyên vẹn 40 câu trắc nghiệm từ tài liệu ôn tập Toán 8 (Trường THCS Phan Đình Phùng, năm học 2026–2027).",
+    questions: [
+      {
+        id: "o1", domain: "algebra", topic: "Đơn thức",
+        text: "Biểu thức nào sau đây là một đơn thức?",
+        options: [M("x + y"), M(F("2", "x")), M("−3x<sup>2</sup>y"), M(SQ("x"))],
+        answer: 2,
+        explanation: `Đơn thức chỉ gồm tích giữa số và các biến có số mũ tự nhiên. ${M("x + y")} có phép cộng, ${M(F("2","x"))} có biến ở mẫu và ${M(SQ("x"))} có biến trong căn nên chỉ có ${M("−3x<sup>2</sup>y")} là đơn thức.`
+      },
+      {
+        id: "o2", domain: "algebra", topic: "Đơn thức",
+        text: `Thu gọn đơn thức ${M("(−2xy) · (3x<sup>2</sup>y)")}. Hệ số và bậc của đơn thức thu được lần lượt là bao nhiêu?`,
+        options: ["−6 và 5", "6 và 5", "−6 và 4", "−5 và 6"],
+        answer: 0,
+        explanation: `${M("(−2xy) · (3x<sup>2</sup>y) = (−2 · 3)(x · x<sup>2</sup>)(y · y) = −6x<sup>3</sup>y<sup>2</sup>")}. Hệ số là −6 và bậc là 3 + 2 = 5.`
+      },
+      {
+        id: "o3", domain: "algebra", topic: "Đơn thức",
+        text: `Đơn thức nào đồng dạng với ${M("4x<sup>2</sup>y")}?`,
+        options: [M("4xy<sup>2</sup>"), M("−7yx<sup>2</sup>"), M("4x<sup>2</sup>y<sup>2</sup>"), M("−7xy")],
+        answer: 1,
+        explanation: `Hai đơn thức đồng dạng có hệ số khác 0 và cùng phần biến. Ta có ${M("−7yx<sup>2</sup> = −7x<sup>2</sup>y")} cùng phần biến ${M("x<sup>2</sup>y")}.`
+      },
+      {
+        id: "o4", domain: "algebra", topic: "Đa thức",
+        text: `Sau khi thu gọn, đa thức ${M("P = 3x<sup>2</sup>y − 2xy<sup>2</sup> − 3x<sup>2</sup>y + 5")} có bậc bằng bao nhiêu?`,
+        options: ["0", "2", "5", "3"],
+        answer: 3,
+        explanation: `Thu gọn: ${M("P = (3x<sup>2</sup>y − 3x<sup>2</sup>y) − 2xy<sup>2</sup> + 5 = −2xy<sup>2</sup> + 5")}. Hạng tử ${M("−2xy<sup>2</sup>")} có bậc 1 + 2 = 3 (lớn nhất).`
+      },
+      {
+        id: "o5", domain: "algebra", topic: "Đa thức",
+        text: `Tại ${M("x = −2, y = 3")}, đa thức ${M("x<sup>2</sup> − xy")} nhận giá trị nào?`,
+        options: ["−2", "−10", "2", "10"],
+        answer: 3,
+        explanation: `Thay ${M("x = −2, y = 3")}: ${M("(−2)<sup>2</sup> − (−2) · 3 = 4 − (−6) = 4 + 6 = 10")}.`
+      },
+      {
+        id: "o6", domain: "algebra", topic: "Đa thức",
+        text: `Cho ${M("P = 3x − 2y + 1")} và ${M("Q = x − 5y + 4")}. Đa thức ${M("P − Q")} bằng đa thức nào?`,
+        options: [M("2x + 3y − 3"), M("2x − 7y − 3"), M("4x − 7y + 5"), M("2x + 3y + 5")],
+        answer: 0,
+        explanation: `${M("P − Q = (3x − 2y + 1) − (x − 5y + 4) = 3x − 2y + 1 − x + 5y − 4 = 2x + 3y − 3")}.`
+      },
+      {
+        id: "o7", domain: "algebra", topic: "Nhân/Chia đa thức",
+        text: `Tích ${M("−2xy(3x − y)")} bằng đa thức nào?`,
+        options: [M("−6x<sup>2</sup>y + 2xy"), M("−6x<sup>2</sup>y + 2xy<sup>2</sup>"), M("−6x<sup>2</sup> + 2y<sup>2</sup>"), M("−6x<sup>2</sup>y − 2xy<sup>2</sup>")],
+        answer: 1,
+        explanation: `${M("−2xy · 3x + (−2xy) · (−y) = −6x<sup>2</sup>y + 2xy<sup>2</sup>")}.`
+      },
+      {
+        id: "o8", domain: "algebra", topic: "Nhân/Chia đa thức",
+        text: `Hệ số của hạng tử ${M("xy")} trong tích ${M("(2x − y)(x + 3y)")} sau khi thu gọn là số nào?`,
+        options: ["5", "−1", "7", "6"],
+        answer: 0,
+        explanation: `${M("(2x − y)(x + 3y) = 2x<sup>2</sup> + 6xy − xy − 3y<sup>2</sup> = 2x<sup>2</sup> + 5xy − 3y<sup>2</sup>")}. Hệ số của ${M("xy")} là 5.`
+      },
+      {
+        id: "o9", domain: "algebra", topic: "Nhân/Chia đa thức",
+        text: `Đơn thức nào sau đây chia hết cho ${M("3x<sup>2</sup>y")}?`,
+        options: [M("6x<sup>3</sup>y<sup>2</sup>"), M("3x<sup>4</sup>"), M("9y<sup>4</sup>"), M("6xy<sup>3</sup>")],
+        answer: 0,
+        explanation: `Đơn thức chia hết cho ${M("3x<sup>2</sup>y")} phải chứa biến ${M("x")} với số mũ ≥ 2 và biến ${M("y")} với số mũ ≥ 1. Chỉ có ${M("6x<sup>3</sup>y<sup>2</sup>")} thỏa mãn.`
+      },
+      {
+        id: "o10", domain: "algebra", topic: "Nhân/Chia đa thức",
+        text: `Chia đa thức ${M("12x<sup>3</sup>y − 8x<sup>2</sup>y<sup>2</sup> + 4x<sup>2</sup>y")} cho đơn thức ${M("4x<sup>2</sup>y")}, ta được thương nào?`,
+        options: [M("3x + 2y + 1"), M("3x − 2y + 4"), M("3x<sup>2</sup> − 2y<sup>2</sup> + 1"), M("3x − 2y + 1")],
+        answer: 3,
+        explanation: `Chia từng hạng tử cho ${M("4x<sup>2</sup>y")}: ${M("12x<sup>3</sup>y : 4x<sup>2</sup>y = 3x")}, ${M("−8x<sup>2</sup>y<sup>2</sup> : 4x<sup>2</sup>y = −2y")}, ${M("4x<sup>2</sup>y : 4x<sup>2</sup>y = 1")}. Thương là ${M("3x − 2y + 1")}.`
+      },
+      {
+        id: "o11", domain: "algebra", topic: "Hằng đẳng thức",
+        text: `Đẳng thức nào đúng với mọi giá trị của ${M("a")} và ${M("b")}?`,
+        options: [
+          M("(a + b)<sup>2</sup> = a<sup>2</sup> + ab + b<sup>2</sup>"),
+          M("(a + b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup>"),
+          M("(a + b)<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup>"),
+          M("(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>")
+        ],
+        answer: 3,
+        explanation: `Hằng đẳng thức bình phương của một tổng: ${M("(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>")}.`
+      },
+      {
+        id: "o12", domain: "algebra", topic: "Hằng đẳng thức",
+        text: `Số hạng cần điền vào ô trống trong đẳng thức ${M("(3x − 2)<sup>2</sup> = 9x<sup>2</sup> +")} <span class="box-blank"></span> ${M("+ 4")} là số hạng nào?`,
+        options: [M("−12x"), M("−6x"), M("−12x<sup>2</sup>"), M("12x")],
+        answer: 0,
+        explanation: `${M("(3x − 2)<sup>2</sup> = 9x<sup>2</sup> − 2 · 3x · 2 + 4 = 9x<sup>2</sup> + (−12x) + 4")}. Vậy cần điền ${M("−12x")}.`
+      },
+      {
+        id: "o13", domain: "algebra", topic: "Hằng đẳng thức",
+        text: `Có thể tính nhẩm ${M("103 · 97")} bằng biểu thức nào?`,
+        options: [M("(100 + 3)<sup>2</sup>"), M("100<sup>2</sup> + 3<sup>2</sup>"), M("(100 − 3)<sup>2</sup>"), M("100<sup>2</sup> − 3<sup>2</sup>")],
+        answer: 3,
+        explanation: `${M("103 · 97 = (100 + 3)(100 − 3) = 100<sup>2</sup> − 3<sup>2</sup>")} (hiệu hai bình phương).`
+      },
+      {
+        id: "o14", domain: "algebra", topic: "Hằng đẳng thức",
+        text: `Trong khai triển ${M("(x + 2)<sup>3</sup>")}, hệ số của hạng tử bậc nhất theo ${M("x")} là bao nhiêu?`,
+        options: ["8", "6", "12", "3"],
+        answer: 2,
+        explanation: `${M("(x + 2)<sup>3</sup> = x<sup>3</sup> + 6x<sup>2</sup> + 12x + 8")}. Hạng tử bậc nhất là ${M("12x")}, hệ số là 12.`
+      },
+      {
+        id: "o15", domain: "algebra", topic: "Hằng đẳng thức",
+        text: "Khai triển nào sau đây đúng?",
+        options: [
+          M("(x − 1)<sup>3</sup> = x<sup>3</sup> − 3x<sup>2</sup> − 3x − 1"),
+          M("(x − 1)<sup>3</sup> = x<sup>3</sup> − 1"),
+          M("(x − 1)<sup>3</sup> = x<sup>3</sup> − 3x<sup>2</sup> + 3x − 1"),
+          M("(x − 1)<sup>3</sup> = x<sup>3</sup> + 3x<sup>2</sup> − 3x − 1")
+        ],
+        answer: 2,
+        explanation: `Lập phương của một hiệu: ${M("(A − B)<sup>3</sup> = A<sup>3</sup> − 3A<sup>2</sup>B + 3AB<sup>2</sup> − B<sup>3</sup>")}, suy ra ${M("(x − 1)<sup>3</sup> = x<sup>3</sup> − 3x<sup>2</sup> + 3x − 1")}.`
+      },
+      {
+        id: "o16", domain: "algebra", topic: "Hằng đẳng thức",
+        text: `Tích ${M("(x + 3)(x<sup>2</sup> − 3x + 9)")} bằng đa thức nào?`,
+        options: [M("x<sup>3</sup> − 27"), M("x<sup>3</sup> + 27"), M("(x + 3)<sup>3</sup>"), M("x<sup>3</sup> + 9")],
+        answer: 1,
+        explanation: `Áp dụng tổng hai lập phương: ${M("(x + 3)(x<sup>2</sup> − 3x + 3<sup>2</sup>) = x<sup>3</sup> + 3<sup>3</sup> = x<sup>3</sup> + 27")}.`
+      },
+      {
+        id: "o17", domain: "algebra", topic: "Phân tích nhân tử",
+        text: `Phân tích ${M("8x<sup>3</sup> − y<sup>3</sup>")} thành nhân tử, ta được tích nào?`,
+        options: [
+          M("(2x + y)(4x<sup>2</sup> − 2xy + y<sup>2</sup>)"),
+          M("(2x − y)(2x<sup>2</sup> + 2xy + y<sup>2</sup>)"),
+          M("(2x − y)(4x<sup>2</sup> + 2xy + y<sup>2</sup>)"),
+          M("(2x − y)(4x<sup>2</sup> − 2xy + y<sup>2</sup>)")
+        ],
+        answer: 2,
+        explanation: `${M("8x<sup>3</sup> − y<sup>3</sup> = (2x)<sup>3</sup> − y<sup>3</sup> = (2x − y)(4x<sup>2</sup> + 2xy + y<sup>2</sup>)")}.`
+      },
+      {
+        id: "o18", domain: "algebra", topic: "Phân tích nhân tử",
+        text: `Kết quả nào là dạng tích của đa thức ${M("6x<sup>2</sup>y − 9xy<sup>2</sup>")}?`,
+        options: [M("3xy(2x − 3)"), M("3xy(2x − 3y)"), M("3xy(2x + 3y)"), M("3x(2x − 3y<sup>2</sup>)")],
+        answer: 1,
+        explanation: `Đặt nhân tử chung ${M("3xy")}: ${M("6x<sup>2</sup>y − 9xy<sup>2</sup> = 3xy(2x − 3y)")}.`
+      },
+      {
+        id: "o19", domain: "algebra", topic: "Phân tích nhân tử",
+        text: `Đa thức ${M("ax − ay + bx − by")} bằng tích nào?`,
+        options: [M("(a − b)(x + y)"), M("(a + b)(x − y)"), M("(a + b)(x + y)"), M("(a − b)(x − y)")],
+        answer: 1,
+        explanation: `Nhóm hạng tử: ${M("(ax − ay) + (bx − by) = a(x − y) + b(x − y) = (a + b)(x − y)")}.`
+      },
+      {
+        id: "o20", domain: "algebra", topic: "Phân tích nhân tử",
+        text: `Biết ${M("a − b = 5")} và ${M("a + b = 8")}. Giá trị của ${M("a<sup>2</sup> − b<sup>2</sup>")} bằng bao nhiêu?`,
+        options: ["40", "39", "13", "3"],
+        answer: 0,
+        explanation: `${M("a<sup>2</sup> − b<sup>2</sup> = (a − b)(a + b) = 5 · 8 = 40")}.`
+      },
+      {
+        id: "o21", domain: "geometry", topic: "Tứ giác",
+        text: "Một tứ giác lồi có ba góc lần lượt bằng 72°, 95° và 103°. Góc còn lại bằng bao nhiêu?",
+        options: ["100°", "110°", "90°", "80°"],
+        answer: 2,
+        explanation: "Tổng 4 góc của tứ giác lồi là 360°. Góc còn lại = 360° − (72° + 95° + 103°) = 360° − 270° = 90°."
+      },
+      {
+        id: "o22", domain: "geometry", topic: "Tứ giác",
+        text: `Trong tứ giác lồi ${M("ABCD")}, đoạn thẳng nào là đường chéo?`,
+        options: [M("BC"), M("BD"), M("DA"), M("AB")],
+        answer: 1,
+        explanation: `Đường chéo nối hai đỉnh đối nhau của tứ giác. Tứ giác ${M("ABCD")} có hai đường chéo là ${M("AC")} và ${M("BD")}.`
+      },
+      {
+        id: "o23", domain: "geometry", topic: "Hình thang cân",
+        text: `Cho hình thang cân ${M("ABCD")} có hai đáy ${M("AB, CD")} và ${ANG("A")} = 68°. Số đo của góc ${M("C")} bằng bao nhiêu?`,
+        options: ["68°", "112°", "122°", "102°"],
+        answer: 1,
+        explanation: `Hình thang cân đáy ${M("AB, CD")} có ${ANG("B")} = ${ANG("A")} = 68°. Vì ${M("AB ∥ CD")} nên ${ANG("B")} + ${ANG("C")} = 180° ⇒ ${ANG("C")} = 180° − 68° = 112°.`
+      },
+      {
+        id: "o24", domain: "geometry", topic: "Hình thang cân",
+        text: `Đã biết ${M("ABCD")} là hình thang có hai đáy ${M("AB")} và ${M("CD")}. Điều kiện nào sau đây đủ để kết luận đó là hình thang cân?`,
+        options: [M("AD ⊥ AB"), M("AB < CD"), M("AC = BD"), M("AC ⊥ BD")],
+        answer: 2,
+        explanation: `Dấu hiệu nhận biết: Hình thang có hai đường chéo bằng nhau (${M("AC = BD")}) là hình thang cân.`
+      },
+      {
+        id: "o25", domain: "geometry", topic: "Hình bình hành",
+        text: `Đường chéo ${M("AC")} và ${M("BD")} của hình bình hành ${M("ABCD")} cắt nhau tại ${M("O")}. Biết ${M("OA = 5 cm, OB = 3 cm")}. Độ dài ${M("BD")} bằng bao nhiêu?`,
+        options: ["6 cm", "10 cm", "8 cm", "3 cm"],
+        answer: 0,
+        explanation: `Hai đường chéo hình bình hành cắt nhau tại trung điểm mỗi đường nên ${M("BD = 2 · OB = 2 · 3 = 6 cm")}.`
+      },
+      {
+        id: "o26", domain: "geometry", topic: "Hình thoi",
+        figure: "orig_hinh1",
+        text: `Ở Hình 1, các đoạn mang cùng kí hiệu có độ dài bằng nhau. Biết ${M("AB = 4,5 cm")}. Chu vi tứ giác ${M("ABCD")} bằng bao nhiêu?`,
+        options: ["13,5 cm", "9 cm", "22,5 cm", "18 cm"],
+        answer: 3,
+        explanation: `Tứ giác có hai đường chéo cắt nhau tại trung điểm mỗi đường và vuông góc với nhau nên là hình thoi. Chu vi = ${M("4 · 4,5 = 18 cm")}.`
+      },
+      {
+        id: "o27", domain: "geometry", topic: "Hình bình hành",
+        text: `Điều kiện nào sau đây đủ để một tứ giác lồi ${M("ABCD")} là hình bình hành?`,
+        options: [
+          `${M("AB ∥ CD")} và ${M("AD = BC")}.`,
+          `${M("AB ∥ CD")} và ${M("AC = BD")}.`,
+          `${M("AB ∥ CD")} và ${M("AB = CD")}.`,
+          `${M("AB = CD")} và ${M("AC = BD")}.`
+        ],
+        answer: 2,
+        explanation: `Tứ giác có một cặp cạnh đối vừa song song vừa bằng nhau (${M("AB ∥ CD")} và ${M("AB = CD")}) là hình bình hành.`
+      },
+      {
+        id: "o28", domain: "geometry", topic: "Hình chữ nhật",
+        text: "Khung cửa có dạng hình bình hành. Người thợ đo thêm yếu tố nào sau đây để kết luận khung cửa là hình chữ nhật?",
+        options: [
+          "Hai cạnh đối bằng nhau.",
+          "Hai đường chéo vuông góc.",
+          "Hai cạnh kề bằng nhau.",
+          "Hai đường chéo bằng nhau."
+        ],
+        answer: 3,
+        explanation: "Hình bình hành có hai đường chéo bằng nhau là hình chữ nhật."
+      },
+      {
+        id: "o29", domain: "geometry", topic: "Hình thoi",
+        text: `Hình thoi ${M("ABCD")} có ${ANG("BAD")} = 72°. Góc ${M("BAC")} bằng bao nhiêu?`,
+        options: ["36°", "108°", "54°", "72°"],
+        answer: 0,
+        explanation: `Trong hình thoi, đường chéo ${M("AC")} là đường phân giác của ${ANG("BAD")} nên ${ANG("BAC")} = 72° : 2 = 36°.`
+      },
+      {
+        id: "o30", domain: "geometry", topic: "Hình thoi",
+        text: "Một hình bình hành có hai đường chéo vuông góc. Kết luận nào luôn đúng?",
+        options: [
+          "Hình đó là hình vuông.",
+          "Hình đó là hình thoi.",
+          "Hình đó là hình chữ nhật.",
+          "Có một góc bằng 60°."
+        ],
+        answer: 1,
+        explanation: "Dấu hiệu nhận biết: Hình bình hành có hai đường chéo vuông góc với nhau là hình thoi."
+      },
+      {
+        id: "o31", domain: "geometry", topic: "Hình vuông",
+        text: `Hình chữ nhật ${M("MNPQ")} có thêm điều kiện nào sau đây thì là hình vuông?`,
+        options: [M("MN = NP"), M("MN = PQ"), M("MN ∥ PQ"), M("MP = NQ")],
+        answer: 0,
+        explanation: `Hình chữ nhật có hai cạnh kề bằng nhau (${M("MN = NP")}) là hình vuông.`
+      },
+      {
+        id: "o32", domain: "geometry", topic: "Tỉ số đoạn thẳng",
+        text: `Hai đoạn thẳng ${M("AB")} và ${M("CD")} lần lượt dài 45 cm và 1,2 m. Tỉ số ${M(F("AB","CD"))} bằng bao nhiêu?`,
+        options: [M(F("8","3")), M(F("3","80")), M(F("3","8")), M(F("15","4"))],
+        answer: 2,
+        explanation: `Đổi cùng đơn vị: 1,2 m = 120 cm. Tỉ số ${M(F("AB","CD") + " = " + F("45","120") + " = " + F("3","8"))}.`
+      },
+      {
+        id: "o33", domain: "geometry", topic: "Định lí Thalès",
+        text: `Trong tam giác ${M("ABC")}, ${M("D")} nằm trên cạnh ${M("AB")}, ${M("E")} nằm trên cạnh ${M("AC")} và ${M("DE ∥ BC")} (${M("D, E")} khác các đỉnh). Đẳng thức nào luôn đúng?`,
+        options: [
+          M(F("AD","DB") + " = " + F("EC","AE")),
+          M(F("AD","AB") + " = " + F("EC","AC")),
+          M(F("AD","DB") + " = " + F("AE","EC")),
+          M(F("AB","DB") + " = " + F("AE","AC"))
+        ],
+        answer: 2,
+        explanation: `Theo định lí Thalès trong ${M("△ABC")} có ${M("DE ∥ BC")}, ta có ${M(F("AD","DB") + " = " + F("AE","EC"))}.`
+      },
+      {
+        id: "o34", domain: "geometry", topic: "Định lí Thalès",
+        figure: "orig_hinh2",
+        text: `Ở Hình 2, biết ${M("DE ∥ BC")}. Các độ dài ghi trên hình tính bằng centimét. Độ dài ${M("EC")} là bao nhiêu?`,
+        options: ["10 cm", "6 cm", "5 cm", "4 cm"],
+        answer: 1,
+        explanation: `Theo định lí Thalès: ${M(F("AD","DB") + " = " + F("AE","EC"))} ⇒ ${M(F("2","3") + " = " + F("4","EC"))} ⇒ ${M("EC = " + F("3 · 4","2") + " = 6 cm")}.`
+      },
+      {
+        id: "o35", domain: "geometry", topic: "Định lí Thalès",
+        text: `Trong tam giác ${M("ABC")}, điểm ${M("D")} thuộc cạnh ${M("AB")} với ${M("AD = 3 cm, DB = 5 cm")}; điểm ${M("E")} thuộc cạnh ${M("AC")} với ${M("AC = 12 cm")}. Giá trị nào của ${M("AE")} cho phép kết luận ${M("DE ∥ BC")}?`,
+        options: ["5 cm", "7,2 cm", "7,5 cm", "4,5 cm"],
+        answer: 3,
+        explanation: `${M("AB = 3 + 5 = 8 cm")}. Theo định lí Thalès đảo, ${M("DE ∥ BC")} khi ${M(F("AD","AB") + " = " + F("AE","AC"))} ⇒ ${M(F("3","8") + " = " + F("AE","12"))} ⇒ ${M("AE = 4,5 cm")}.`
+      },
+      {
+        id: "o36", domain: "geometry", topic: "Đường trung bình",
+        text: `Trong tam giác ${M("ABC")}, ${M("M")} và ${M("N")} lần lượt là trung điểm của ${M("AB")} và ${M("AC")}. Nếu ${M("MN = 4,6 cm")} thì ${M("BC")} bằng bao nhiêu?`,
+        options: ["4,6 cm", "6,9 cm", "9,2 cm", "2,3 cm"],
+        answer: 2,
+        explanation: `${M("MN")} là đường trung bình của ${M("△ABC")} nên ${M("BC = 2 · MN = 2 · 4,6 = 9,2 cm")}.`
+      },
+      {
+        id: "o37", domain: "geometry", topic: "Đường trung bình",
+        text: `Qua trung điểm ${M("M")} của cạnh ${M("AB")} của tam giác ${M("ABC")}, kẻ đường thẳng song song với ${M("BC")} cắt ${M("AC")} tại ${M("N")}. Nếu ${M("AN = 3,8 cm")} thì ${M("NC")} bằng bao nhiêu?`,
+        options: ["5,7 cm", "3,8 cm", "1,9 cm", "7,6 cm"],
+        answer: 1,
+        explanation: `Đường thẳng qua trung điểm cạnh thứ nhất và song song cạnh thứ hai thì đi qua trung điểm cạnh thứ ba, nên ${M("N")} là trung điểm ${M("AC")} ⇒ ${M("NC = AN = 3,8 cm")}.`
+      },
+      {
+        id: "o38", domain: "geometry", topic: "Đường phân giác",
+        text: `Trong tam giác ${M("ABC")}, tia phân giác của góc ${M("A")} cắt ${M("BC")} tại ${M("D")}. Tỉ số ${M(F("BD","DC"))} bằng tỉ số nào?`,
+        options: [M(F("AD","AC")), M(F("AB","BC")), M(F("AC","AB")), M(F("AB","AC"))],
+        answer: 3,
+        explanation: `Theo tính chất đường phân giác trong tam giác: ${M(F("BD","DC") + " = " + F("AB","AC"))}.`
+      },
+      {
+        id: "o39", domain: "geometry", topic: "Đường phân giác",
+        text: `Tam giác ${M("ABC")} có ${M("AB = 6 cm, AC = 9 cm, BC = 10 cm")}. Đường phân giác trong ${M("AD")} chia cạnh ${M("BC")} thành hai đoạn. Độ dài ${M("BD")} bằng bao nhiêu?`,
+        options: ["4 cm", "5 cm", "6 cm", "3 cm"],
+        answer: 0,
+        explanation: `Theo tính chất đường phân giác: ${M(F("BD","DC") + " = " + F("6","9") + " = " + F("2","3"))} ⇒ ${M("BD = " + F("2","5") + " · 10 = 4 cm")}.`
+      },
+      {
+        id: "o40", domain: "geometry", topic: "Đường trung bình",
+        text: "Một thanh giằng nối trung điểm hai cạnh bên của một khung tam giác. Thanh giằng ngắn hơn cạnh đáy 45 cm. Cạnh đáy dài bao nhiêu?",
+        options: ["135 cm", "22,5 cm", "45 cm", "90 cm"],
+        answer: 3,
+        explanation: "Thanh giằng là đường trung bình nên dài bằng nửa cạnh đáy. Hiệu giữa cạnh đáy và thanh giằng bằng nửa cạnh đáy = 45 cm ⇒ cạnh đáy = 2 · 45 = 90 cm."
+      }
+    ]
+  },
+
+  // ==================== ĐỀ 1 (12 CÂU) ====================
+  {
+    id: "de1",
+    title: "Đề 1 — Luyện thi cuối kì 1",
+    badge: "12 câu • Chuẩn cấu trúc",
+    featured: false,
+    description: "6 câu Đại số (đơn thức, đa thức, hằng đẳng thức, phân tích nhân tử) + 6 câu Hình học (tứ giác, hình bình hành, hình thoi, Thalès, trung bình, phân giác).",
+    questions: [
+      {
+        id: "d1_1", domain: "algebra", topic: "Đơn thức",
+        text: `Thu gọn đơn thức ${M("(3x<sup>2</sup>y) · (−4xy<sup>3</sup>)")}. Hệ số và bậc của đơn thức thu được lần lượt là:`,
+        options: ["−12 và 7", "12 và 7", "−12 và 6", "−7 và 7"],
+        answer: 0,
+        explanation: `${M("(3x<sup>2</sup>y) · (−4xy<sup>3</sup>) = −12x<sup>3</sup>y<sup>4</sup>")}. Hệ số là −12, bậc là 3 + 4 = 7.`
+      },
+      {
+        id: "d1_2", domain: "algebra", topic: "Đa thức",
+        text: `Cho ${M("A = 2x − 3y + 5")} và ${M("B = −x + 4y − 2")}. Đa thức ${M("A + B")} bằng:`,
+        options: [M("3x + y + 3"), M("x + y + 3"), M("x − 7y + 7"), M("x + y + 7")],
+        answer: 1,
+        explanation: `${M("A + B = (2x − x) + (−3y + 4y) + (5 − 2) = x + y + 3")}.`
+      },
+      {
+        id: "d1_3", domain: "algebra", topic: "Nhân/Chia đa thức",
+        text: `Chia đa thức ${M("15x<sup>4</sup>y<sup>2</sup> − 10x<sup>3</sup>y<sup>3</sup> + 5x<sup>2</sup>y<sup>2</sup>")} cho đơn thức ${M("5x<sup>2</sup>y<sup>2</sup>")}, ta được thương là:`,
+        options: [M("3x<sup>2</sup> − 2xy"), M("3x<sup>2</sup> − 2xy + 1"), M("3x<sup>2</sup> + 2xy + 1"), M("3x<sup>2</sup>y − 2xy + 1")],
+        answer: 1,
+        explanation: `Chia từng hạng tử cho ${M("5x<sup>2</sup>y<sup>2</sup>")} được ${M("3x<sup>2</sup> − 2xy + 1")}.`
+      },
+      {
+        id: "d1_4", domain: "algebra", topic: "Hằng đẳng thức",
+        text: `Số hạng cần điền vào ô trống trong đẳng thức ${M("(2x + 5)<sup>2</sup> = 4x<sup>2</sup> +")} <span class="box-blank"></span> ${M("+ 25")} là:`,
+        options: [M("10x"), M("−20x"), M("20x"), M("20x<sup>2</sup>")],
+        answer: 2,
+        explanation: `${M("(2x + 5)<sup>2</sup> = 4x<sup>2</sup> + 2 · 2x · 5 + 25 = 4x<sup>2</sup> + 20x + 25")}.`
+      },
+      {
+        id: "d1_5", domain: "algebra", topic: "Hằng đẳng thức",
+        text: `Tích ${M("(x − 4)(x<sup>2</sup> + 4x + 16)")} bằng đa thức nào?`,
+        options: [M("x<sup>3</sup> + 64"), M("(x − 4)<sup>3</sup>"), M("x<sup>3</sup> − 16"), M("x<sup>3</sup> − 64")],
+        answer: 3,
+        explanation: `Áp dụng hiệu hai lập phương: ${M("(x − 4)(x<sup>2</sup> + 4x + 4<sup>2</sup>) = x<sup>3</sup> − 4<sup>3</sup> = x<sup>3</sup> − 64")}.`
+      },
+      {
+        id: "d1_6", domain: "algebra", topic: "Phân tích nhân tử",
+        text: `Phân tích đa thức ${M("x<sup>2</sup> − 9y<sup>2</sup>")} thành nhân tử, ta được:`,
+        options: [M("(x − 9y)(x + 9y)"), M("(x − 3y)<sup>2</sup>"), M("(x − 3y)(x + 3y)"), M("(x + 3y)<sup>2</sup>")],
+        answer: 2,
+        explanation: `Dùng hiệu hai bình phương: ${M("x<sup>2</sup> − (3y)<sup>2</sup> = (x − 3y)(x + 3y)")}.`
+      },
+      {
+        id: "d1_7", domain: "geometry", topic: "Tứ giác",
+        text: "Một tứ giác lồi có ba góc lần lượt bằng 85°, 95° và 70°. Góc còn lại bằng:",
+        options: ["100°", "110°", "120°", "90°"],
+        answer: 1,
+        explanation: "Góc còn lại = 360° − (85° + 95° + 70°) = 360° − 250° = 110°."
+      },
+      {
+        id: "d1_8", domain: "geometry", topic: "Hình bình hành",
+        text: `Trong hình bình hành ${M("ABCD")}, hai đường chéo cắt nhau tại ${M("O")}. Biết ${M("AC = 14 cm, BD = 10 cm")}. Độ dài ${M("OA")} bằng:`,
+        options: ["5 cm", "7 cm", "12 cm", "28 cm"],
+        answer: 1,
+        explanation: `${M("O")} là trung điểm của đường chéo ${M("AC")} nên ${M("OA = AC : 2 = 14 : 2 = 7 cm")}.`
+      },
+      {
+        id: "d1_9", domain: "geometry", topic: "Hình thoi",
+        text: `Cho hình thoi ${M("ABCD")} có ${ANG("ABC")} = 110°. Số đo góc ${M("ABD")} bằng:`,
+        options: ["55°", "70°", "35°", "110°"],
+        answer: 0,
+        explanation: `Đường chéo ${M("BD")} là tia phân giác của ${ANG("ABC")} nên ${ANG("ABD")} = 110° : 2 = 55°.`
+      },
+      {
+        id: "d1_10", domain: "geometry", topic: "Định lí Thalès",
+        figure: "thales_d1",
+        text: `Cho tam giác ${M("ABC")} có ${M("MN ∥ BC")} (${M("M ∈ AB, N ∈ AC")}). Biết ${M("AM = 3 cm, MB = 6 cm, AN = 4 cm")}. Độ dài ${M("NC")} bằng:`,
+        options: ["6 cm", "8 cm", "12 cm", "2 cm"],
+        answer: 1,
+        explanation: `Theo định lí Thalès: ${M(F("AM","MB") + " = " + F("AN","NC"))} ⇒ ${M(F("3","6") + " = " + F("4","NC"))} ⇒ ${M("NC = 8 cm")}.`
+      },
+      {
+        id: "d1_11", domain: "geometry", topic: "Đường trung bình",
+        text: `Trong tam giác ${M("ABC")}, ${M("D")} và ${M("E")} lần lượt là trung điểm của ${M("AB")} và ${M("AC")}. Biết ${M("BC = 15 cm")}. Độ dài ${M("DE")} bằng:`,
+        options: ["30 cm", "10 cm", "7,5 cm", "5 cm"],
+        answer: 2,
+        explanation: `${M("DE")} là đường trung bình của ${M("△ABC")} nên ${M("DE = BC : 2 = 15 : 2 = 7,5 cm")}.`
+      },
+      {
+        id: "d1_12", domain: "geometry", topic: "Đường phân giác",
+        text: `Cho tam giác ${M("ABC")} có ${M("AB = 8 cm, AC = 12 cm, BC = 15 cm")}. Tia phân giác góc ${M("A")} cắt ${M("BC")} tại ${M("D")}. Độ dài ${M("BD")} bằng:`,
+        options: ["9 cm", "6 cm", "7,5 cm", "5 cm"],
+        answer: 1,
+        explanation: `Ta có ${M(F("BD","DC") + " = " + F("8","12") + " = " + F("2","3"))} ⇒ ${M("BD = " + F("2","5") + " · 15 = 6 cm")}.`
+      }
+    ]
+  },
+
+  // ==================== ĐỀ 2 (12 CÂU) ====================
+  {
+    id: "de2",
+    title: "Đề 2 — Luyện thi cuối kì 1",
+    badge: "12 câu • Chuẩn cấu trúc",
+    featured: false,
+    description: "Tăng cường dạng nhận biết đơn thức, tính giá trị đa thức, tính nhẩm hằng đẳng thức, đổi đơn vị tỉ số đoạn thẳng và bài toán thực tế.",
+    questions: [
+      {
+        id: "d2_1", domain: "algebra", topic: "Đơn thức",
+        text: "Biểu thức nào sau đây KHÔNG phải là đơn thức?",
+        options: [M("−5x<sup>3</sup>y"), M(F("1","2") + "xy<sup>2</sup>"), M("x − 2y"), M("7")],
+        answer: 2,
+        explanation: `Biểu thức ${M("x − 2y")} có chứa phép trừ giữa hai hạng tử nên là đa thức, không phải đơn thức.`
+      },
+      {
+        id: "d2_2", domain: "algebra", topic: "Đa thức",
+        text: `Tại ${M("x = 1, y = −2")}, giá trị của đa thức ${M("2x<sup>2</sup>y − xy<sup>2</sup>")} bằng:`,
+        options: ["−8", "0", "8", "−4"],
+        answer: 0,
+        explanation: `Thay ${M("x = 1, y = −2")}: ${M("2 · 1<sup>2</sup> · (−2) − 1 · (−2)<sup>2</sup> = −4 − 4 = −8")}.`
+      },
+      {
+        id: "d2_3", domain: "algebra", topic: "Nhân/Chia đa thức",
+        text: `Hệ số của hạng tử ${M("xy")} trong tích ${M("(3x + y)(x − 2y)")} sau khi thu gọn là:`,
+        options: ["5", "−7", "−5", "7"],
+        answer: 2,
+        explanation: `${M("(3x + y)(x − 2y) = 3x<sup>2</sup> − 6xy + xy − 2y<sup>2</sup> = 3x<sup>2</sup> − 5xy − 2y<sup>2</sup>")}. Hệ số của ${M("xy")} là −5.`
+      },
+      {
+        id: "d2_4", domain: "algebra", topic: "Hằng đẳng thức",
+        text: `Tính nhanh ${M("98 · 102")} bằng hằng đẳng thức ta được kết quả:`,
+        options: ["9994", "9996", "10004", "9998"],
+        answer: 1,
+        explanation: `${M("98 · 102 = (100 − 2)(100 + 2) = 100<sup>2</sup> − 2<sup>2</sup> = 10000 − 4 = 9996")}.`
+      },
+      {
+        id: "d2_5", domain: "algebra", topic: "Hằng đẳng thức",
+        text: `Trong khai triển ${M("(x − 3)<sup>3</sup>")}, hệ số của hạng tử ${M("x<sup>2</sup>")} là:`,
+        options: ["9", "−3", "27", "−9"],
+        answer: 3,
+        explanation: `${M("(x − 3)<sup>3</sup> = x<sup>3</sup> − 9x<sup>2</sup> + 27x − 27")}. Hệ số của ${M("x<sup>2</sup>")} là −9.`
+      },
+      {
+        id: "d2_6", domain: "algebra", topic: "Phân tích nhân tử",
+        text: `Phân tích đa thức ${M("x<sup>2</sup> − 2xy + y<sup>2</sup> − 4")} thành nhân tử, ta được:`,
+        options: [
+          M("(x − y − 2)(x − y + 2)"),
+          M("(x + y − 2)(x + y + 2)"),
+          M("(x − y − 4)(x − y + 4)"),
+          M("(x − y − 2)<sup>2</sup>")
+        ],
+        answer: 0,
+        explanation: `Nhóm 3 hạng tử đầu: ${M("(x − y)<sup>2</sup> − 2<sup>2</sup> = (x − y − 2)(x − y + 2)")}.`
+      },
+      {
+        id: "d2_7", domain: "geometry", topic: "Hình thang cân",
+        text: `Cho hình thang cân ${M("ABCD")} (${M("AB ∥ CD")}) có ${ANG("D")} = 75°. Số đo góc ${M("A")} bằng:`,
+        options: ["75°", "105°", "115°", "95°"],
+        answer: 1,
+        explanation: `Vì ${M("AB ∥ CD")} nên ${ANG("A")} + ${ANG("D")} = 180° ⇒ ${ANG("A")} = 180° − 75° = 105°.`
+      },
+      {
+        id: "d2_8", domain: "geometry", topic: "Hình bình hành",
+        text: `Tứ giác lồi ${M("ABCD")} là hình bình hành khi có điều kiện nào sau đây?`,
+        options: [
+          `${M("AB = CD")} và ${M("AD = BC")}`,
+          `${M("AB ∥ CD")} và ${M("AD = BC")}`,
+          `${M("AC = BD")}`,
+          `${ANG("A")} + ${ANG("B")} = 180°`
+        ],
+        answer: 0,
+        explanation: "Dấu hiệu nhận biết: Tứ giác có các cạnh đối bằng nhau là hình bình hành."
+      },
+      {
+        id: "d2_9", domain: "geometry", topic: "Hình vuông",
+        text: `Hình thoi ${M("ABCD")} có thêm điều kiện nào sau đây thì trở thành hình vuông?`,
+        options: [M("AC ⊥ BD"), M("AB = BC"), M("AC = BD"), M("AB ∥ CD")],
+        answer: 2,
+        explanation: `Hình thoi có hai đường chéo bằng nhau (${M("AC = BD")}) là hình vuông.`
+      },
+      {
+        id: "d2_10", domain: "geometry", topic: "Tỉ số đoạn thẳng",
+        text: `Hai đoạn thẳng ${M("MN = 60 cm")} và ${M("PQ = 1,5 m")}. Tỉ số ${M(F("MN","PQ"))} bằng:`,
+        options: [M(F("5","2")), M(F("2","5")), M(F("2","50")), "40"],
+        answer: 1,
+        explanation: `Đổi 1,5 m = 150 cm. Khi đó ${M(F("MN","PQ") + " = " + F("60","150") + " = " + F("2","5"))}.`
+      },
+      {
+        id: "d2_11", domain: "geometry", topic: "Đường trung bình",
+        text: `Để đo khoảng cách giữa hai điểm ${M("B")} và ${M("C")} bị ngăn bởi một cái ao, người ta chọn điểm ${M("A")} thích hợp rồi lấy trung điểm ${M("M")} của ${M("AB")} và trung điểm ${M("N")} của ${M("AC")}. Đo được ${M("MN = 18,5 m")}. Khoảng cách ${M("BC")} bằng:`,
+        options: ["9,25 m", "18,5 m", "37 m", "55,5 m"],
+        answer: 2,
+        explanation: `${M("MN")} là đường trung bình của ${M("△ABC")} nên ${M("BC = 2 · MN = 2 · 18,5 = 37 m")}.`
+      },
+      {
+        id: "d2_12", domain: "geometry", topic: "Đường phân giác",
+        figure: "bisector_d2",
+        text: `Trong tam giác ${M("ABC")}, ${M("AD")} là đường phân giác góc ${M("A")} (${M("D ∈ BC")}). Biết ${M("AB = 5 cm, AC = 7,5 cm, BD = 4 cm")}. Độ dài ${M("DC")} bằng:`,
+        options: ["6 cm", "5 cm", "8 cm", "3 cm"],
+        answer: 0,
+        explanation: `Theo tính chất đường phân giác: ${M(F("BD","DC") + " = " + F("AB","AC"))} ⇒ ${M(F("4","DC") + " = " + F("5","7,5") + " = " + F("2","3"))} ⇒ ${M("DC = 6 cm")}.`
+      }
+    ]
+  },
+
+  // ==================== ĐỀ 3 (12 CÂU) ====================
+  {
+    id: "de3",
+    title: "Đề 3 — Luyện thi cuối kì 1",
+    badge: "12 câu • Chuẩn cấu trúc",
+    featured: false,
+    description: "Ôn sâu đơn thức đồng dạng, bậc đa thức, đổi dấu phân tích nhân tử, góc ngoài tứ giác, đường chéo hình chữ nhật và Thalès đảo.",
+    questions: [
+      {
+        id: "d3_1", domain: "algebra", topic: "Đơn thức",
+        text: `Đơn thức nào sau đây đồng dạng với ${M("−" + F("1","3") + "xy<sup>3</sup>")}?`,
+        options: [M("3x<sup>3</sup>y"), M("5y<sup>3</sup>x"), M("−" + F("1","3") + "xy<sup>2</sup>"), M("2x<sup>2</sup>y<sup>3</sup>")],
+        answer: 1,
+        explanation: `${M("5y<sup>3</sup>x = 5xy<sup>3</sup>")} có cùng phần biến ${M("xy<sup>3</sup>")} nên đồng dạng.`
+      },
+      {
+        id: "d3_2", domain: "algebra", topic: "Đa thức",
+        text: `Sau khi thu gọn, đa thức ${M("M = 4x<sup>3</sup>y − 5x<sup>2</sup>y<sup>2</sup> − 4x<sup>3</sup>y + 2xy − 7")} có bậc bằng:`,
+        options: ["3", "2", "4", "5"],
+        answer: 2,
+        explanation: `Thu gọn: ${M("M = −5x<sup>2</sup>y<sup>2</sup> + 2xy − 7")}. Hạng tử ${M("−5x<sup>2</sup>y<sup>2</sup>")} có bậc cao nhất là 2 + 2 = 4.`
+      },
+      {
+        id: "d3_3", domain: "algebra", topic: "Nhân/Chia đa thức",
+        text: `Tích ${M("−3x<sup>2</sup>y(2x − 4y<sup>2</sup>)")} bằng đa thức nào?`,
+        options: [
+          M("−6x<sup>3</sup>y − 12x<sup>2</sup>y<sup>3</sup>"),
+          M("−6x<sup>3</sup>y + 12x<sup>2</sup>y<sup>3</sup>"),
+          M("−6x<sup>2</sup>y + 12x<sup>2</sup>y<sup>2</sup>"),
+          M("6x<sup>3</sup>y − 12x<sup>2</sup>y<sup>3</sup>")
+        ],
+        answer: 1,
+        explanation: `${M("(−3x<sup>2</sup>y) · 2x + (−3x<sup>2</sup>y) · (−4y<sup>2</sup>) = −6x<sup>3</sup>y + 12x<sup>2</sup>y<sup>3</sup>")}.`
+      },
+      {
+        id: "d3_4", domain: "algebra", topic: "Hằng đẳng thức",
+        text: `Biết ${M("x + y = 7")} và ${M("x − y = 3")}. Giá trị của ${M("x<sup>2</sup> − y<sup>2</sup>")} bằng:`,
+        options: ["10", "40", "21", "58"],
+        answer: 2,
+        explanation: `${M("x<sup>2</sup> − y<sup>2</sup> = (x − y)(x + y) = 3 · 7 = 21")}.`
+      },
+      {
+        id: "d3_5", domain: "algebra", topic: "Phân tích nhân tử",
+        text: `Phân tích ${M("x<sup>3</sup> + 27y<sup>3</sup>")} thành nhân tử, ta được:`,
+        options: [
+          M("(x + 3y)(x<sup>2</sup> + 3xy + 9y<sup>2</sup>)"),
+          M("(x + 3y)(x<sup>2</sup> − 3xy + 9y<sup>2</sup>)"),
+          M("(x − 3y)(x<sup>2</sup> + 3xy + 9y<sup>2</sup>)"),
+          M("(x + 3y)(x<sup>2</sup> − 6xy + 9y<sup>2</sup>)")
+        ],
+        answer: 1,
+        explanation: `Tổng hai lập phương: ${M("x<sup>3</sup> + (3y)<sup>3</sup> = (x + 3y)(x<sup>2</sup> − 3xy + 9y<sup>2</sup>)")}.`
+      },
+      {
+        id: "d3_6", domain: "algebra", topic: "Phân tích nhân tử",
+        text: `Phân tích đa thức ${M("2x(x − 5) + 3(5 − x)")} thành nhân tử, ta được:`,
+        options: [M("(x − 5)(2x + 3)"), M("(x − 5)(2x − 3)"), M("(5 − x)(2x + 3)"), M("(x + 5)(2x − 3)")],
+        answer: 1,
+        explanation: `Đổi dấu: ${M("2x(x − 5) − 3(x − 5) = (x − 5)(2x − 3)")}.`
+      },
+      {
+        id: "d3_7", domain: "geometry", topic: "Tứ giác",
+        text: `Tứ giác ${M("ABCD")} có ${ANG("A")} = 60°, ${ANG("B")} = 120°, ${ANG("C")} = 80°. Số đo góc ngoài tại đỉnh ${M("D")} bằng:`,
+        options: ["100°", "80°", "90°", "70°"],
+        answer: 1,
+        explanation: `Góc trong ${ANG("D")} = 360° − (60° + 120° + 80°) = 100°. Góc ngoài kề bù tại ${M("D")} là 180° − 100° = 80°.`
+      },
+      {
+        id: "d3_8", domain: "geometry", topic: "Hình bình hành",
+        text: `Trong hình bình hành ${M("ABCD")}, biết ${ANG("A")} = 115°. Số đo góc ${M("B")} và góc ${M("C")} lần lượt là:`,
+        options: ["65° và 115°", "115° và 65°", "65° và 65°", "75° và 115°"],
+        answer: 0,
+        explanation: `Trong hình bình hành, hai góc kề bù nhau nên ${ANG("B")} = 180° − 115° = 65°; hai góc đối bằng nhau nên ${ANG("C")} = ${ANG("A")} = 115°.`
+      },
+      {
+        id: "d3_9", domain: "geometry", topic: "Hình chữ nhật",
+        text: "Một khung bảng hình chữ nhật có chiều dài 8 dm và chiều rộng 6 dm. Độ dài mỗi đường chéo của khung bảng bằng:",
+        options: ["14 dm", "10 dm", "12 dm", "7 dm"],
+        answer: 1,
+        explanation: `Áp dụng định lí Pythagore cho tam giác vuông tạo bởi hai cạnh và đường chéo: ${M(SQ("8<sup>2</sup> + 6<sup>2</sup>") + " = " + SQ("100") + " = 10 dm")}.`
+      },
+      {
+        id: "d3_10", domain: "geometry", topic: "Định lí Thalès",
+        figure: "thales_d3",
+        text: `Cho tam giác ${M("ABC")}, điểm ${M("D ∈ AB")} có ${M("AD = 4 cm, DB = 6 cm")}; điểm ${M("E ∈ AC")} có ${M("AC = 15 cm")}. Để ${M("DE ∥ BC")} thì độ dài ${M("AE")} phải bằng:`,
+        options: ["6 cm", "9 cm", "10 cm", "5 cm"],
+        answer: 0,
+        explanation: `${M("AB = 4 + 6 = 10 cm")}. Theo Thalès đảo: ${M(F("AD","AB") + " = " + F("AE","AC"))} ⇒ ${M(F("4","10") + " = " + F("AE","15"))} ⇒ ${M("AE = 6 cm")}.`
+      },
+      {
+        id: "d3_11", domain: "geometry", topic: "Đường trung bình",
+        text: `Qua trung điểm ${M("I")} của cạnh ${M("AB")} trong tam giác ${M("ABC")}, kẻ đường thẳng song song với ${M("BC")} cắt ${M("AC")} tại ${M("K")}. Biết ${M("AC = 14 cm")}, độ dài ${M("KC")} bằng:`,
+        options: ["14 cm", "7 cm", "28 cm", "3,5 cm"],
+        answer: 1,
+        explanation: `Đường thẳng qua trung điểm ${M("I")} và song song ${M("BC")} đi qua trung điểm ${M("K")} của ${M("AC")}, suy ra ${M("KC = 14 : 2 = 7 cm")}.`
+      },
+      {
+        id: "d3_12", domain: "geometry", topic: "Đường phân giác",
+        text: `Cho tam giác ${M("MNP")} có tia phân giác góc ${M("M")} cắt ${M("NP")} tại ${M("E")}. Đẳng thức nào sau đây đúng?`,
+        options: [
+          M(F("EN","EP") + " = " + F("MP","MN")),
+          M(F("EN","EP") + " = " + F("MN","MP")),
+          M(F("EN","MN") + " = " + F("MP","EP")),
+          M(F("ME","EP") + " = " + F("MN","MP"))
+        ],
+        answer: 1,
+        explanation: `Tính chất đường phân giác: hai đoạn thẳng trên cạnh đối diện tỉ lệ với hai cạnh kề tương ứng, tức ${M(F("EN","EP") + " = " + F("MN","MP"))}.`
+      }
+    ]
+  },
+
+  // ==================== ĐỀ 4 (12 CÂU) ====================
+  {
+    id: "de4",
+    title: "Đề 4 — Luyện thi cuối kì 1",
+    badge: "12 câu • Chuẩn cấu trúc",
+    featured: false,
+    description: "Tổng hợp nâng cao nhẹ: chia hết đơn thức, khai triển lập phương, nhận diện phát biểu sai về tứ giác, hệ quả Thalès và phân giác.",
+    questions: [
+      {
+        id: "d4_1", domain: "algebra", topic: "Đơn thức",
+        text: `Đơn thức nào sau đây chia hết cho đơn thức ${M("2x<sup>3</sup>y<sup>2</sup>")}?`,
+        options: [M("4x<sup>2</sup>y<sup>3</sup>"), M("6x<sup>3</sup>y"), M("−8x<sup>4</sup>y<sup>2</sup>"), M("10x<sup>5</sup>y")],
+        answer: 2,
+        explanation: `Cần số mũ của ${M("x")} ≥ 3 và số mũ của ${M("y")} ≥ 2. Chỉ có ${M("−8x<sup>4</sup>y<sup>2</sup>")} thỏa mãn.`
+      },
+      {
+        id: "d4_2", domain: "algebra", topic: "Đa thức",
+        text: `Cho ${M("P = 5x<sup>2</sup> − 3xy + 2y<sup>2</sup>")} và ${M("Q = 2x<sup>2</sup> + xy − 3y<sup>2</sup>")}. Đa thức ${M("P − Q")} bằng:`,
+        options: [
+          M("3x<sup>2</sup> − 2xy − y<sup>2</sup>"),
+          M("3x<sup>2</sup> − 4xy + 5y<sup>2</sup>"),
+          M("7x<sup>2</sup> − 2xy − y<sup>2</sup>"),
+          M("3x<sup>2</sup> − 4xy − y<sup>2</sup>")
+        ],
+        answer: 1,
+        explanation: `${M("P − Q = (5−2)x<sup>2</sup> + (−3−1)xy + (2−(−3))y<sup>2</sup> = 3x<sup>2</sup> − 4xy + 5y<sup>2</sup>")}.`
+      },
+      {
+        id: "d4_3", domain: "algebra", topic: "Nhân/Chia đa thức",
+        text: `Kết quả của phép nhân ${M("(x − 3)(2x + 5)")} là:`,
+        options: [
+          M("2x<sup>2</sup> + x − 15"),
+          M("2x<sup>2</sup> − x − 15"),
+          M("2x<sup>2</sup> − 11x − 15"),
+          M("2x<sup>2</sup> − x + 15")
+        ],
+        answer: 1,
+        explanation: `${M("(x − 3)(2x + 5) = 2x<sup>2</sup> + 5x − 6x − 15 = 2x<sup>2</sup> − x − 15")}.`
+      },
+      {
+        id: "d4_4", domain: "algebra", topic: "Hằng đẳng thức",
+        text: `Biểu thức ${M("x<sup>2</sup> − 10x + 25")} viết dưới dạng bình phương của một hiệu là:`,
+        options: [M("(x + 5)<sup>2</sup>"), M("(x − 25)<sup>2</sup>"), M("(x − 5)<sup>2</sup>"), M("(5x − 1)<sup>2</sup>")],
+        answer: 2,
+        explanation: `${M("x<sup>2</sup> − 10x + 25 = x<sup>2</sup> − 2 · x · 5 + 5<sup>2</sup> = (x − 5)<sup>2</sup>")}.`
+      },
+      {
+        id: "d4_5", domain: "algebra", topic: "Hằng đẳng thức",
+        text: `Khai triển ${M("(2x + 1)<sup>3</sup>")} ta được kết quả nào?`,
+        options: [
+          M("8x<sup>3</sup> + 6x<sup>2</sup> + 6x + 1"),
+          M("8x<sup>3</sup> + 12x<sup>2</sup> + 6x + 1"),
+          M("2x<sup>3</sup> + 12x<sup>2</sup> + 6x + 1"),
+          M("8x<sup>3</sup> − 12x<sup>2</sup> + 6x − 1")
+        ],
+        answer: 1,
+        explanation: `${M("(2x)<sup>3</sup> + 3(2x)<sup>2</sup> · 1 + 3(2x) · 1<sup>2</sup> + 1<sup>3</sup> = 8x<sup>3</sup> + 12x<sup>2</sup> + 6x + 1")}.`
+      },
+      {
+        id: "d4_6", domain: "algebra", topic: "Phân tích nhân tử",
+        text: `Đa thức ${M("mx + my − nx − ny")} phân tích thành nhân tử là:`,
+        options: [M("(m + n)(x − y)"), M("(m − n)(x − y)"), M("(m − n)(x + y)"), M("(m + n)(x + y)")],
+        answer: 2,
+        explanation: `Nhóm hạng tử: ${M("m(x + y) − n(x + y) = (m − n)(x + y)")}.`
+      },
+      {
+        id: "d4_7", domain: "geometry", topic: "Hình thang cân",
+        text: "Trong hình thang cân, khẳng định nào sau đây LUÔN ĐÚNG?",
+        options: [
+          "Hai đường chéo vuông góc với nhau.",
+          "Hai đường chéo bằng nhau.",
+          "Bốn cạnh bằng nhau.",
+          "Hai đường chéo cắt nhau tại trung điểm mỗi đường."
+        ],
+        answer: 1,
+        explanation: "Tính chất đặc trưng của hình thang cân là hai đường chéo bằng nhau."
+      },
+      {
+        id: "d4_8", domain: "geometry", topic: "Hình thoi",
+        text: `Cho hình thoi ${M("ABCD")} có chu vi bằng 24 cm. Độ dài cạnh ${M("AB")} bằng:`,
+        options: ["8 cm", "4 cm", "6 cm", "12 cm"],
+        answer: 2,
+        explanation: "Hình thoi có 4 cạnh bằng nhau nên độ dài mỗi cạnh là 24 : 4 = 6 cm."
+      },
+      {
+        id: "d4_9", domain: "geometry", topic: "Tứ giác đặc biệt",
+        text: "Khẳng định nào sau đây là SAI?",
+        options: [
+          "Hình chữ nhật có hai đường chéo bằng nhau.",
+          "Hình thoi có hai đường chéo vuông góc với nhau.",
+          "Hình bình hành có một góc vuông là hình chữ nhật.",
+          "Hình thang có hai cạnh bên bằng nhau là hình thang cân."
+        ],
+        answer: 3,
+        explanation: "Sai vì hình bình hành cũng là hình thang có hai cạnh bên bằng nhau (và song song) nhưng không nhất thiết là hình thang cân."
+      },
+      {
+        id: "d4_10", domain: "geometry", topic: "Định lí Thalès",
+        figure: "thales_d4",
+        text: `Cho tam giác ${M("ABC")}, đường thẳng song song với ${M("BC")} cắt ${M("AB")} tại ${M("D")} và ${M("AC")} tại ${M("E")}. Biết ${M("AD = 5 cm, AB = 15 cm, BC = 18 cm")}. Độ dài ${M("DE")} bằng:`,
+        options: ["6 cm", "9 cm", "12 cm", "4,5 cm"],
+        answer: 0,
+        explanation: `Theo hệ quả định lí Thalès: ${M(F("DE","BC") + " = " + F("AD","AB") + " = " + F("5","15") + " = " + F("1","3"))} ⇒ ${M("DE = 18 : 3 = 6 cm")}.`
+      },
+      {
+        id: "d4_11", domain: "geometry", topic: "Đường trung bình",
+        text: "Một thanh gỗ nối trung điểm hai cạnh bên của một giàn hoa hình tam giác. Biết thanh gỗ ngắn hơn cạnh đáy 32 cm. Chiều dài cạnh đáy của giàn hoa bằng:",
+        options: ["16 cm", "32 cm", "64 cm", "96 cm"],
+        answer: 2,
+        explanation: "Thanh gỗ là đường trung bình nên dài bằng nửa cạnh đáy. Do đó nửa cạnh đáy = 32 cm ⇒ cạnh đáy = 64 cm."
+      },
+      {
+        id: "d4_12", domain: "geometry", topic: "Đường phân giác",
+        text: `Cho tam giác ${M("ABC")} có ${M("AB = 9 cm, AC = 12 cm, BC = 14 cm")}. Đường phân giác trong ${M("AD")} cắt ${M("BC")} tại ${M("D")}. Độ dài ${M("DC")} bằng:`,
+        options: ["6 cm", "8 cm", "7 cm", "10 cm"],
+        answer: 1,
+        explanation: `Ta có ${M(F("BD","DC") + " = " + F("9","12") + " = " + F("3","4"))} ⇒ ${M("DC = " + F("4","7") + " · 14 = 8 cm")}.`
+      }
+    ]
+  }
+];
+
+// ==================== APP STATE ====================
+const STORAGE_KEY = "toan8_hk1_scores_v1";
+const THEME_KEY = "toan8_hk1_theme_v1";
+const LETTERS = ["A", "B", "C", "D"];
+
+const state = {
+  view: "home",           // 'home' | 'quiz'
+  mode: "practice",       // 'practice' | 'exam'
+  displayMode: "all",     // 'all' | 'single'
+  currentExam: null,
+  answers: {},            // qId -> optionIndex
+  checked: {},            // qId -> true (in practice mode)
+  submitted: false,
+  filter: "all",          // 'all' | 'wrong' | 'correct' | 'unanswered'
+  currentIndex: 0,
+  elapsedSeconds: 0,
+  timerId: null,
+  bestScores: {}
+};
+
+// ==================== STORAGE HELPERS ====================
+function loadStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state.bestScores = JSON.parse(raw) || {};
+    const theme = localStorage.getItem(THEME_KEY);
+    if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  } catch (e) {}
+  updateThemeIcon();
+}
+
+function saveBestScore(examId, score10, correct, total) {
+  if (examId === "random") return;
+  const prev = state.bestScores[examId];
+  if (!prev || score10 > prev.score10) {
+    state.bestScores[examId] = { score10, correct, total };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.bestScores));
+    } catch (e) {}
+  }
+}
+
+function updateThemeIcon() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.getElementById("themeToggleBtn").textContent = isDark ? "☀️" : "🌙";
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (isDark) {
+    document.documentElement.removeAttribute("data-theme");
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+  try {
+    localStorage.setItem(THEME_KEY, isDark ? "light" : "dark");
+  } catch (e) {}
+  updateThemeIcon();
+}
+
+// ==================== TOAST & MODAL ====================
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+let modalCallback = null;
+function openModal(title, msg, confirmText, onConfirm) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalMsg").textContent = msg;
+  document.getElementById("modalConfirmBtn").textContent = confirmText || "Đồng ý";
+  modalCallback = onConfirm;
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+  modalCallback = null;
+}
+
+// ==================== TIMER ====================
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function startTimer() {
+  stopTimer();
+  state.elapsedSeconds = 0;
+  document.getElementById("timerDisplay").textContent = "00:00";
+  state.timerId = setInterval(() => {
+    state.elapsedSeconds += 1;
+    document.getElementById("timerDisplay").textContent = formatTime(state.elapsedSeconds);
+  }, 1000);
+}
+
+function stopTimer() {
+  if (state.timerId) {
+    clearInterval(state.timerId);
+    state.timerId = null;
+  }
+}
+
+// ==================== RANDOM EXAM GENERATOR ====================
+function buildRandomExam() {
+  const allQuestions = EXAMS.flatMap((e) => e.questions);
+  const alg = allQuestions.filter((q) => q.domain === "algebra");
+  const geo = allQuestions.filter((q) => q.domain === "geometry");
+  const shuffle = (arr) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const picked = [...shuffle(alg).slice(0, 6), ...shuffle(geo).slice(0, 6)];
+  return {
+    id: "random",
+    title: "Đề Trộn Ngẫu Nhiên (12 câu)",
+    badge: "6 Đại số + 6 Hình học",
+    description: "Bộ đề rút ngẫu nhiên cân bằng từ kho 88 câu hỏi ôn thi Toán 8 HK1.",
+    questions: picked
+  };
+}
+
+// ==================== RENDER HOME ====================
+function renderHome() {
+  stopTimer();
+  state.view = "home";
+  document.getElementById("homeView").classList.remove("hidden");
+  document.getElementById("quizView").classList.add("hidden");
+  document.getElementById("backHomeBtn").classList.add("hidden");
+  document.getElementById("viewModeToggleBtn").classList.add("hidden");
+
+  const origGrid = document.getElementById("originalExamGrid");
+  const pracGrid = document.getElementById("practiceExamGrid");
+  origGrid.innerHTML = "";
+  pracGrid.innerHTML = "";
+
+  EXAMS.forEach((exam) => {
+    const algCount = exam.questions.filter((q) => q.domain === "algebra").length;
+    const geoCount = exam.questions.filter((q) => q.domain === "geometry").length;
+    const best = state.bestScores[exam.id];
+
+    const card = document.createElement("div");
+    card.className = `exam-card${exam.featured ? " featured" : ""}`;
+    card.innerHTML = `
+      <div class="exam-card-top">
+        <span class="pill pill-primary">${exam.badge}</span>
+        ${best ? `<span class="pill pill-success">Cao nhất: ${best.score10.toFixed(1)}đ</span>` : ""}
+      </div>
+      <h3>${exam.title}</h3>
+      <p>${exam.description}</p>
+      <div class="exam-meta">
+        <span>${algCount} Đại số • ${geoCount} Hình học</span>
+        ${best ? `<span class="best-score">${best.correct}/${best.total} đúng</span>` : `<span>${exam.questions.length} câu</span>`}
+      </div>
+      <button class="btn btn-primary start-exam-btn" type="button" data-exam-id="${exam.id}">
+        Bắt đầu làm bài →
+      </button>
+    `;
+    if (exam.featured) origGrid.appendChild(card);
+    else pracGrid.appendChild(card);
+  });
+}
+
+// ==================== START EXAM ====================
+function startExam(examObj) {
+  state.view = "quiz";
+  state.currentExam = examObj;
+  state.answers = {};
+  state.checked = {};
+  state.submitted = false;
+  state.filter = "all";
+  state.currentIndex = 0;
+
+  document.getElementById("homeView").classList.add("hidden");
+  document.getElementById("quizView").classList.remove("hidden");
+  document.getElementById("backHomeBtn").classList.remove("hidden");
+  document.getElementById("viewModeToggleBtn").classList.remove("hidden");
+  document.getElementById("resultBanner").classList.add("hidden");
+  document.getElementById("submitExamBtn").disabled = false;
+  document.getElementById("submitExamBtn").textContent = "Nộp bài & Chấm điểm";
+
+  document.getElementById("quizTitle").textContent = examObj.title;
+  document.getElementById("quizSubtitle").textContent = `${examObj.questions.length} câu hỏi trắc nghiệm • ${examObj.badge}`;
+  document.getElementById("quizModePill").textContent =
+    state.mode === "practice" ? "Chế độ: Luyện tập (Kiểm tra từng câu)" : "Chế độ: Thi thử (Nộp bài mới chấm)";
+
+  startTimer();
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ==================== RENDER QUIZ ====================
+function renderQuiz() {
+  updateProgress();
+  renderPalette();
+  renderQuestions();
+  updateViewModeButton();
+}
+
+function updateViewModeButton() {
+  const btn = document.getElementById("viewModeToggleBtn");
+  btn.textContent = state.displayMode === "all" ? "Chế độ từng câu" : "Xem tất cả câu";
+}
+
+function updateProgress() {
+  const qs = state.currentExam.questions;
+  const answered = qs.filter((q) => state.answers[q.id] !== undefined).length;
+  const pct = qs.length ? Math.round((answered / qs.length) * 100) : 0;
+  document.getElementById("progressText").textContent = `Đã làm: ${answered} / ${qs.length} câu`;
+  document.getElementById("progressPct").textContent = `${pct}%`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+}
+
+function renderPalette() {
+  const grid = document.getElementById("paletteGrid");
+  const qs = state.currentExam.questions;
+  grid.innerHTML = "";
+  qs.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pal-btn";
+    btn.textContent = idx + 1;
+    btn.dataset.index = idx;
+
+    const picked = state.answers[q.id];
+    const revealed = state.submitted || Boolean(state.checked[q.id]);
+
+    if (revealed && picked !== undefined) {
+      btn.classList.add(picked === q.answer ? "correct" : "wrong");
+    } else if (revealed && picked === undefined) {
+      btn.classList.add("wrong");
+    } else if (picked !== undefined) {
+      btn.classList.add("answered");
+    }
+
+    if (state.displayMode === "single" && idx === state.currentIndex) {
+      btn.classList.add("current");
+    }
+    grid.appendChild(btn);
+  });
+}
+
+function getFilteredQuestions() {
+  const qs = state.currentExam.questions.map((q, idx) => ({ q, idx }));
+  if (!state.submitted || state.filter === "all") return qs;
+  return qs.filter(({ q }) => {
+    const picked = state.answers[q.id];
+    if (state.filter === "correct") return picked === q.answer;
+    if (state.filter === "wrong") return picked !== undefined && picked !== q.answer;
+    if (state.filter === "unanswered") return picked === undefined;
+    return true;
+  });
+}
+
+function renderQuestions() {
+  const container = document.getElementById("questionsContainer");
+  const pager = document.getElementById("singlePager");
+  container.innerHTML = "";
+
+  const list = getFilteredQuestions();
+  if (list.length === 0) {
+    container.innerHTML = `<div class="q-card" style="text-align:center;color:var(--text-muted);padding:32px;">Không có câu hỏi nào trong mục lọc này.</div>`;
+    pager.classList.add("hidden");
+    return;
+  }
+
+  let itemsToRender = list;
+  if (state.displayMode === "single") {
+    if (state.currentIndex >= list.length) state.currentIndex = list.length - 1;
+    if (state.currentIndex < 0) state.currentIndex = 0;
+    itemsToRender = [list[state.currentIndex]];
+    pager.classList.remove("hidden");
+    document.getElementById("pagerInfo").textContent = `Câu ${state.currentIndex + 1} / ${list.length}`;
+    document.getElementById("prevQBtn").disabled = state.currentIndex === 0;
+    document.getElementById("nextQBtn").disabled = state.currentIndex === list.length - 1;
+  } else {
+    pager.classList.add("hidden");
+  }
+
+  itemsToRender.forEach(({ q, idx }) => {
+    const picked = state.answers[q.id];
+    const isRevealed = state.submitted || Boolean(state.checked[q.id]);
+    const isCorrect = picked === q.answer;
+
+    const card = document.createElement("article");
+    card.className = "q-card";
+    card.id = `q-card-${idx}`;
+    if (isRevealed) {
+      card.classList.add(isCorrect ? "state-correct" : "state-wrong");
+    }
+
+    const domainPill = q.domain === "algebra"
+      ? `<span class="pill pill-algebra">Đại số • ${q.topic}</span>`
+      : `<span class="pill pill-geometry">Hình học • ${q.topic}</span>`;
+
+    let statusPill = "";
+    if (isRevealed) {
+      if (picked === undefined) statusPill = `<span class="pill pill-warning">Chưa chọn</span>`;
+      else if (isCorrect) statusPill = `<span class="pill pill-success">✓ Chính xác</span>`;
+      else statusPill = `<span class="pill" style="background:var(--danger-bg);color:var(--danger);">✕ Chưa đúng</span>`;
+    }
+
+    const figHtml = q.figure && FIGURES[q.figure]
+      ? `<div class="q-figure">${FIGURES[q.figure].svg}<div class="q-figure-cap">${FIGURES[q.figure].caption}</div></div>`
+      : "";
+
+    const optsHtml = q.options.map((opt, oIdx) => {
+      let cls = "opt-btn";
+      if (isRevealed) {
+        if (oIdx === q.answer) cls += " correct";
+        else if (oIdx === picked && picked !== q.answer) cls += " wrong";
+      } else if (oIdx === picked) {
+        cls += " selected";
+      }
+      return `
+        <button type="button" class="${cls}" data-qid="${q.id}" data-opt="${oIdx}" ${isRevealed ? "disabled" : ""}>
+          <span class="opt-letter">${LETTERS[oIdx]}</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    }).join("");
+
+    let actionHtml = "";
+    if (state.mode === "practice" && !isRevealed) {
+      actionHtml = `
+        <div class="q-actions">
+          <span style="font-size:12.5px;color:var(--text-soft);">Chọn đáp án rồi bấm kiểm tra để xem giải thích</span>
+          <button type="button" class="btn btn-soft btn-sm check-single-btn" data-qid="${q.id}" ${picked === undefined ? "disabled" : ""}>
+            ✓ Kiểm tra câu này
+          </button>
+        </div>
+      `;
+    }
+
+    let explainHtml = "";
+    if (isRevealed) {
+      const boxCls = picked === undefined ? "" : (isCorrect ? "is-correct" : "is-wrong");
+      const titleText = picked === undefined
+        ? `Đáp án đúng: ${LETTERS[q.answer]}`
+        : (isCorrect ? `Chính xác! Đáp án đúng là ${LETTERS[q.answer]}.` : `Chưa chính xác. Đáp án đúng là ${LETTERS[q.answer]}.`);
+      explainHtml = `
+        <div class="explain-box ${boxCls}">
+          <div class="explain-title">💡 ${titleText}</div>
+          <div>${q.explanation}</div>
+        </div>
+      `;
+    }
+
+    card.innerHTML = `
+      <div class="q-top">
+        <div class="q-num-group">
+          <span class="q-num">Câu ${idx + 1}</span>
+          ${domainPill}
+        </div>
+        ${statusPill}
+      </div>
+      <div class="q-text">${q.text}</div>
+      ${figHtml}
+      <div class="options-grid">${optsHtml}</div>
+      ${actionHtml}
+      ${explainHtml}
+    `;
+    container.appendChild(card);
+  });
+}
+
+// ==================== SUBMIT & RESULT ====================
+function submitExam() {
+  stopTimer();
+  state.submitted = true;
+  state.filter = "all";
+
+  const qs = state.currentExam.questions;
+  const total = qs.length;
+  let correct = 0;
+  let wrong = 0;
+  let unanswered = 0;
+  let algTotal = 0, algOk = 0;
+  let geoTotal = 0, geoOk = 0;
+
+  qs.forEach((q) => {
+    const picked = state.answers[q.id];
+    const ok = picked === q.answer;
+    if (q.domain === "algebra") { algTotal++; if (ok) algOk++; }
+    else { geoTotal++; if (ok) geoOk++; }
+
+    if (picked === undefined) unanswered++;
+    else if (ok) correct++;
+    else wrong++;
+  });
+
+  const score10 = total ? (correct / total) * 10 : 0;
+  saveBestScore(state.currentExam.id, score10, correct, total);
+
+  const ringClass = score10 >= 8 ? "good" : (score10 >= 5 ? "warn" : "bad");
+  const comment = score10 >= 9 ? "Xuất sắc! Bạn đã nắm rất chắc kiến thức học kì I."
+    : score10 >= 7.5 ? "Làm rất tốt! Xem lại vài câu sai nhỏ để đạt điểm tối đa."
+    : score10 >= 5 ? "Đạt yêu cầu. Hãy xem kỹ giải thích ở các câu sai và luyện thêm nhé."
+    : "Cần ôn tập kỹ hơn. Đọc kỹ phần giải thích ngắn bên dưới rồi làm lại đề này nhé!";
+
+  const banner = document.getElementById("resultBanner");
+  banner.classList.remove("hidden");
+  banner.innerHTML = `
+    <div class="result-top">
+      <div class="score-ring">
+        <div class="score-circle ${ringClass}">
+          <span class="score-num">${score10.toFixed(1)}</span>
+          <span class="score-den">/ 10 điểm</span>
+        </div>
+        <div>
+          <h3 style="margin:0 0 4px;font-size:18px;">Kết quả: ${correct}/${total} câu đúng</h3>
+          <div style="font-size:14px;color:var(--text-muted);">${comment}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" id="resRetryBtn" type="button">↺ Làm lại đề</button>
+        <button class="btn btn-sm" id="resHomeBtn" type="button">Chọn đề khác</button>
+      </div>
+    </div>
+    <div class="result-stats">
+      <div class="stat-box"><div class="stat-label">Đúng / Sai / Bỏ qua</div><div class="stat-val">${correct} / ${wrong} / ${unanswered}</div></div>
+      <div class="stat-box"><div class="stat-label">Đại số</div><div class="stat-val">${algOk} / ${algTotal} câu</div></div>
+      <div class="stat-box"><div class="stat-label">Hình học</div><div class="stat-val">${geoOk} / ${geoTotal} câu</div></div>
+      <div class="stat-box"><div class="stat-label">Thời gian làm</div><div class="stat-val">${formatTime(state.elapsedSeconds)}</div></div>
+    </div>
+    <div class="filter-bar" id="resultFilterBar">
+      <button type="button" class="filter-chip active" data-filter="all">Tất cả (${total})</button>
+      <button type="button" class="filter-chip" data-filter="wrong">Câu sai (${wrong})</button>
+      <button type="button" class="filter-chip" data-filter="correct">Câu đúng (${correct})</button>
+      ${unanswered > 0 ? `<button type="button" class="filter-chip" data-filter="unanswered">Chưa làm (${unanswered})</button>` : ""}
+    </div>
+  `;
+
+  document.getElementById("submitExamBtn").disabled = true;
+  document.getElementById("submitExamBtn").textContent = "✓ Đã chấm điểm";
+
+  renderQuiz();
+  banner.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ==================== EVENT LISTENERS ====================
+document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+
+document.getElementById("brandHomeBtn").addEventListener("click", () => {
+  if (state.view === "quiz" && !state.submitted && Object.keys(state.answers).length > 0) {
+    openModal("Rời khỏi bài làm?", "Tiến độ hiện tại của đề này chưa được nộp. Bạn có chắc muốn quay về trang chọn đề?", "Về trang chủ", () => {
+      closeModal();
+      renderHome();
+    });
+  } else {
+    renderHome();
+  }
+});
+
+document.getElementById("backHomeBtn").addEventListener("click", () => {
+  document.getElementById("brandHomeBtn").click();
+});
+
+document.getElementById("modeSelector").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-mode]");
+  if (!btn) return;
+  state.mode = btn.dataset.mode;
+  document.querySelectorAll("#modeSelector button").forEach((b) => b.classList.toggle("active", b === btn));
+  showToast(state.mode === "practice" ? "Đã chọn chế độ Luyện tập" : "Đã chọn chế độ Thi thử");
+});
+
+document.getElementById("randomExamBtn").addEventListener("click", () => {
+  startExam(buildRandomExam());
+});
+
+document.getElementById("homeView").addEventListener("click", (e) => {
+  const btn = e.target.closest(".start-exam-btn");
+  if (!btn) return;
+  const exam = EXAMS.find((x) => x.id === btn.dataset.examId);
+  if (exam) startExam(exam);
+});
+
+document.getElementById("viewModeToggleBtn").addEventListener("click", () => {
+  state.displayMode = state.displayMode === "all" ? "single" : "all";
+  state.currentIndex = 0;
+  renderQuiz();
+});
+
+document.getElementById("questionsContainer").addEventListener("click", (e) => {
+  const optBtn = e.target.closest(".opt-btn");
+  if (optBtn && !optBtn.disabled) {
+    const qId = optBtn.dataset.qid;
+    const optIdx = Number(optBtn.dataset.opt);
+    state.answers[qId] = optIdx;
+    renderQuiz();
+    return;
+  }
+
+  const checkBtn = e.target.closest(".check-single-btn");
+  if (checkBtn && !checkBtn.disabled) {
+    const qId = checkBtn.dataset.qid;
+    state.checked[qId] = true;
+    renderQuiz();
+  }
+});
+
+document.getElementById("paletteGrid").addEventListener("click", (e) => {
+  const btn = e.target.closest(".pal-btn");
+  if (!btn) return;
+  const idx = Number(btn.dataset.index);
+  if (state.displayMode === "single") {
+    state.filter = "all";
+    state.currentIndex = idx;
+    renderQuiz();
+  } else {
+    if (state.filter !== "all") {
+      state.filter = "all";
+      renderQuiz();
+    }
+    const target = document.getElementById(`q-card-${idx}`);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+
+document.getElementById("prevQBtn").addEventListener("click", () => {
+  if (state.currentIndex > 0) {
+    state.currentIndex -= 1;
+    renderQuiz();
+  }
+});
+
+document.getElementById("nextQBtn").addEventListener("click", () => {
+  const list = getFilteredQuestions();
+  if (state.currentIndex < list.length - 1) {
+    state.currentIndex += 1;
+    renderQuiz();
+  }
+});
+
+document.getElementById("submitExamBtn").addEventListener("click", () => {
+  const qs = state.currentExam.questions;
+  const unanswered = qs.filter((q) => state.answers[q.id] === undefined).length;
+  if (unanswered > 0) {
+    openModal(
+      "Nộp bài ngay?",
+      `Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn có muốn nộp bài và xem đáp án ngay bây giờ không?`,
+      "Nộp bài",
+      () => {
+        closeModal();
+        submitExam();
+      }
+    );
+  } else {
+    submitExam();
+  }
+});
+
+document.getElementById("retryExamBtn").addEventListener("click", () => {
+  openModal("Làm lại đề này?", "Toàn bộ đáp án đã chọn sẽ được xóa để bạn làm lại từ đầu.", "Làm lại", () => {
+    closeModal();
+    const exam = state.currentExam.id === "random" ? buildRandomExam() : state.currentExam;
+    startExam(exam);
+  });
+});
+
+document.getElementById("resultBanner").addEventListener("click", (e) => {
+  const chip = e.target.closest(".filter-chip");
+  if (chip) {
+    state.filter = chip.dataset.filter;
+    state.currentIndex = 0;
+    document.querySelectorAll("#resultFilterBar .filter-chip").forEach((c) => c.classList.toggle("active", c === chip));
+    renderQuestions();
+    return;
+  }
+  if (e.target.closest("#resRetryBtn")) {
+    const exam = state.currentExam.id === "random" ? buildRandomExam() : state.currentExam;
+    startExam(exam);
+  } else if (e.target.closest("#resHomeBtn")) {
+    renderHome();
+  }
+});
+
+document.getElementById("modalCancelBtn").addEventListener("click", closeModal);
+document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+  if (modalCallback) modalCallback();
+});
+document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+  if (e.target.id === "modalBackdrop") closeModal();
+});
+
+// Keyboard shortcuts in single-question mode
+document.addEventListener("keydown", (e) => {
+  if (state.view !== "quiz" || state.displayMode !== "single") return;
+  if (!document.getElementById("modalBackdrop").classList.contains("hidden")) return;
+  if (e.key === "ArrowLeft") document.getElementById("prevQBtn").click();
+  else if (e.key === "ArrowRight") document.getElementById("nextQBtn").click();
+});
+
+// ==================== INIT ====================
+loadStorage();
+renderHome();
+</script>
+</body>
+</html>
